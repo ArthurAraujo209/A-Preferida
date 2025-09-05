@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Preferida Cafeteria e Doceria</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --color-primary: #8B4513;
+            --color-secondary: #D2B48C;
+            --color-accent: #556B2F;
+            --color-light: #F5F5DC;
+            --color-dark: #3E2723;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--color-light);
+            color: var(--color-dark);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f5f5dc"/><path d="M0 0L100 100" stroke="%23d2b48c" stroke-width="1"/><path d="M100 0L0 100" stroke="%23d2b48c" stroke-width="1"/></svg>');
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-dark) 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="2" fill="%23ffffff" opacity="0.1"/></svg>');
+            animation: backgroundMove 30s linear infinite;
+        }
+
+        @keyframes backgroundMove {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 500px 500px;
+            }
+        }
+
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .tagline {
+            font-style: italic;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-info a:hover {
+            color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        nav {
+            background-color: var(--color-secondary);
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--color-dark);
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: var(--color-primary);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400"><rect width="600" height="400" fill="%23556B2F"/></svg>');
+            background-size: cover;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .btn-menu {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: var(--transition);
+            animation: fadeInUp 1.4s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-menu:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .menu-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .category {
+            background-color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+        }
+
+        .category h2 {
+            color: var(--color-primary);
+            border-bottom: 2px solid var(--color-secondary);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .category h2 i {
+            color: var(--color-accent);
+        }
+
+        .menu-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px dashed #eee;
+            transition: var(--transition);
+        }
+
+        .menu-item:hover {
+            transform: translateX(5px);
+        }
+
+        .item-name {
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.25rem;
+        }
+
+        .item-description {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .item-price {
+            color: var(--color-primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .size-options {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .size {
+            padding: 0.25rem 0.5rem;
+            background-color: var(--color-secondary);
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+
+        footer {
+            background: linear-gradient(135deg, var(--color-dark) 0%, var(--color-primary) 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 30 30"><circle cx="15" cy="15" r="2" fill="%23ffffff" opacity="0.1"/></svg>');
+        }
+
+        footer h3 {
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .social-links {
+            margin: 1.5rem 0;
+            position: relative;
+        }
+
+        .social-links a {
+            color: white;
+            margin: 0 1rem;
+            font-size: 1.8rem;
+            transition: var(--transition);
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--color-secondary);
+            transform: translateY(-5px) scale(1.2);
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--color-primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--color-accent);
+            transform: translateY(-5px);
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .category-title {
+            text-align: center;
+            margin: 3rem 0 1rem;
+            color: var(--color-primary);
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .category-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(to right, var(--color-primary), var(--color-accent), var(--color-primary));
+            border-radius: 3px;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .menu-categories {
+                grid-template-columns: 1fr;
+                padding: 2rem 1rem;
+            }
+
+            .size-options {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">A Preferida</div>
+        <div class="tagline">Cafeteria e Doceria</div>
+        <div class="contact-info">
+            <a href="tel:+5583996478108"><i class="fas fa-phone"></i> (83) 9 9647-8108</a>
+            <a href="https://instagram.com/apreferidacafeteriacuite" target="_blank"><i class="fab fa-instagram"></i>
+                @apreferidacafeteriacuite</a>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio"><i class="fas fa-home"></i> Início</a></li>
+            <li><a href="#cardapio"><i class="fas fa-utensils"></i> Cardápio</a></li>
+            <li><a href="#contato"><i class="fas fa-map-marker-alt"></i> Contato</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="inicio">
+        <h1>Bem-vindo à A Preferida</h1>
+        <p>Sabores autênticos do Nordeste em cada mordida</p>
+        <a href="#cardapio" class="btn-menu">Ver Cardápio Completo</a>
+    </section>
+
+    <h2 class="category-title" id="cardapio">Cardápio</h2>
+
+    <section class="menu-categories">
+        <div class="category">
+            <h2><i class="fas fa-utensils"></i> Cuscuz Enfarofado</h2>
+            <div class="menu-item">
+                <div class="item-name">Carne na Nata <span class="item-price">R$ 13,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Tropeiro <span class="item-price">R$ 11,00</span></div>
+                <div class="item-description">Calabresa, ovo, verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Sertão <span class="item-price">R$ 11,00</span></div>
+                <div class="item-description">Carne de sol, queijo coalho e coentro</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Norestino <span class="item-price">R$ 11,00</span></div>
+                <div class="item-description">Carne e sol, calabresa, coentro</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Oxente <span class="item-price">R$ 11,00</span></div>
+                <div class="item-description">Ovos, queijo coalho e verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Arretado <span class="item-price">R$ 12,00</span></div>
+                <div class="item-description">Frango, ovo, queijo coalho, calabresa e verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">O Preferido <span class="item-price">R$ 13,00</span></div>
+                <div class="item-description">Carne de sol, frango, queijo coalho, catupiry e verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Amostrado <span class="item-price">R$ 15,00</span></div>
+                <div class="item-description">Carne de sol, mussarela, nata e verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">AFF <span class="item-price">R$ 9,00</span></div>
+                <div class="item-description">Ovos e verduras</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Simples na Manteiga <span class="item-price">R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">TOP <span class="item-price">R$ 15,00</span></div>
+                <div class="item-description">Frango, carne de sol, milho verde, presunto e verduras</div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-cheese"></i> Escondidinho de Macaxeira</h2>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol</div>
+                <div class="size-options">
+                    <div class="size">Médio <span class="item-price">R$ 12,00</span></div>
+                    <div class="size">Grande <span class="item-price">R$ 14,00</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Calabresa</div>
+                <div class="size-options">
+                    <div class="size">Médio <span class="item-price">R$ 12,00</span></div>
+                    <div class="size">Grande <span class="item-price">R$ 14,00</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Queijo Coalho</div>
+                <div class="size-options">
+                    <div class="size">Médio <span class="item-price">R$ 12,00</span></div>
+                    <div class="size">Grande <span class="item-price">R$ 14,00</span></div>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Calabresa e Frango</div>
+                <div class="size-options">
+                    <div class="size">Médio <span class="item-price">R$ 12,00</span></div>
+                    <div class="size">Grande <span class="item-price">R$ 14,00</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-utensil-spoon"></i> Macaxeira</h2>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Verduras <span class="item-price">R$ 12,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol, Queijo Coalho e Verduras <span class="item-price">R$ 14,00</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol, Calabresa e Verduras <span class="item-price">R$ 13,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol, Calabresa, Queijo Coalho e Verduras <span class="item-price">R$
+                        15,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Calabresa Acebolada <span class="item-price">R$ 13,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Frango, Calabresa e Verduras <span class="item-price">R$ 13,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne Guisada <span class="item-price">R$ 18,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-drumstick-bite"></i> Pratos Prontos</h2>
+            <div class="menu-item">
+                <div class="item-name">01. Arroz, Macaxeira, Cuscuz, Carne de Sol, Queijo Coalho e Verduras <span
+                        class="item-price">Consultar</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">02. Arroz, Macaxeira, Calabresa, Carne de Sol, Queijo Coalho e Verduras <span
+                        class="item-price">Consultar</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">03. Arroz, Salpicão e Batata Palha <span class="item-price">Consultar</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">04. Arroz, Macaxeira, Cuscuz Temperado e Carne Guisada <span
+                        class="item-price">Consultar</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-bread-slice"></i> Tapiocas Salgadas</h2>
+            <div class="menu-item">
+                <div class="item-name">Mussarela <span class="item-price">R$ 5,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Mista <span class="item-price">R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Queijo Coalho <span class="item-price">R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Queijo Coalho <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Mussarela <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Frango e Catupiry <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Calabresa e Queijo Coalho <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Ovos <span class="item-price">R$ 5,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Manteiga <span class="item-price">R$ 3,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Natural, Patê de Frango e Alface <span class="item-price">R$ 10,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Ovos e Queijo Coalho <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Frango e Ovo <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Frango com Mussarela <span class="item-price">R$ 8,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-bread-slice"></i> Panquecas</h2>
+            <div class="menu-item">
+                <div class="item-name">Frango com Catupiry <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Frango com Mussarela <span class="item-price">R$ 10,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Mussarela, Presunto e Tomate <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Cheddar <span class="item-price">R$ 10,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol e Mussarela <span class="item-price">R$ 11,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Carne de Sol, Frango e Mussarela <span class="item-price">R$ 13,00</span></div>
+            </div>
+        </div>
+
+
+        <div class="category">
+            <h2><i class="fas fa-bread-slice"></i> Tapiocas Doces</h2>
+            <div class="menu-item">
+                <div class="item-name">Brigadeiro <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Leite Condensado <span class="item-price">R$ 5,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Creme de Avelã <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">M&M <span class="item-price">R$ 8,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-utensils"></i> Sopas</h2>
+            <div class="menu-item">
+                <div class="item-name">Média <span class="item-price">R$ 10,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Grande <span class="item-price">R$ 12,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-concierge-bell"></i> Diversos</h2>
+            <div class="menu-item">
+                <div class="item-name">Misto Quente <span class="item-price">R$ 5,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Sanduíche Natural <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Lasanha <span class="item-price">R$ 13,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Salpicão <span class="item-price">R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Arroz <span class="item-price">M - R$ 3,00 | G - R$6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Salgados <span class="item-price">Consultar Opções</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Sobremesas <span class="item-price">Consultar Opções</span></div>
+            </div>
+        </div>
+
+
+        <div class="category">
+            <h2><i class="fas fa-coffee"></i> Cafés</h2>
+            <div class="menu-item">
+                <div class="item-name">Puro <span class="item-price">R$ 2,50</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Ao Leite <span class="item-price">R$ 3,50</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Expresso <span class="item-price">R$ 5,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Expresso Ao Leite <span class="item-price">R$ 7,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-mug-hot"></i> Chocolate Quente</h2>
+            <div class="menu-item">
+                <div class="item-name">Simples <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Borda de Nutella <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Borda de Nutella + Chantilly <span class="item-price">R$ 12,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-glass-whiskey"></i> Bebidas</h2>
+            <div class="menu-item">
+                <div class="item-name">Água Mineral <span class="item-price">R$ 3,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Água Mineral c/ Gás <span class="item-price">R$ 4,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Mini Pet <span class="item-price">R$ 3,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Mini Coca-Cola <span class="item-price">R$ 4,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Refri Lata <span class="item-price">R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Refri 1L <span class="item-price">R$ 9,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">H2O <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Cerveja Heineken Long Neck <span class="item-price">R$ 10,00</span></div>
+            </div>
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-glass"></i> Sucos</h2>
+            <div class="menu-item">
+                <div class="item-name">Goiaba <span class="item-price">R$ 6,00 | R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Manga <span class="item-price">R$ 5,00 | R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Uva <span class="item-price">R$ 5,00 | R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Graviola <span class="item-price">R$ 6,00 | R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Abacaxi com Hortelã <span class="item-price">R$ 5,00 | R$ 6,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Morango <span class="item-price">R$ 7,00 | R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Maracujá <span class="item-price">R$ 7,00 | R$ 8,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Laranja <span class="item-price">R$ 7,00 | - </span></div>
+            </div>
+            <p>Valores Referentes: Água | Leite</p>
+
+        </div>
+
+        <div class="category">
+            <h2><i class="fas fa-ice-cream"></i> Cappuccinos</h2>
+            <div class="menu-item">
+                <div class="item-name">Canela <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Chocolate <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Clássico <span class="item-price">R$ 7,00</span></div>
+            </div>
+            <h2><i class="fas fa-plus-circle"></i> Acréscimos</h2>
+
+            <div class="menu-item">
+                <div class="item-name">Borda de Nutella <span class="item-price">R$ 3,00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-name">Chantilly <span class="item-price">R$ 4,00</span></div>
+            </div>
+        </div>
+
+    </section>
+
+    <a href="#" class="back-to-top"><i class="fas fa-arrow-up"></i></a>
+
+    <footer id="contato">
+        <h3>Nosso Endereço</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Rua 7 de Setembro, Nº 519 - Cuité/PB</p>
+
+        <div class="social-links">
+            <a href="https://instagram.com/apreferidacafeteriacuite" target="_blank"><i
+                    class="fab fa-instagram"></i></a>
+            <a href="https://wa.me/5583996478108" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="tel:+5583996478108"><i class="fas fa-phone"></i></a>
+        </div>
+
+        <p><i class="fas fa-phone"></i> Telefone: (83) 9 9647-8108</p>
+        <p><i class="fas fa-clock"></i> Horário de Funcionamento: Segunda a Sábado, 8h às 20h</p>
+    </footer>
+
+    <script>
+        // Botão voltar ao topo
+        const backToTopButton = document.querySelector('.back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animação de revelação ao scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = 1;
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.category').forEach(category => {
+            category.style.opacity = 0;
+            category.style.transform = 'translateY(20px)';
+            category.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            observer.observe(category);
+        });
+    </script>
+</body>
+
+</html>
